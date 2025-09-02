@@ -30,6 +30,5 @@ func (s *Subscriber) Publish(ctx context.Context, event *Event) {
 	select {
 	case <-ctx.Done():
 	case s.connection <- event:
-
 	}
 }

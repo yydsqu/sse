@@ -122,6 +122,14 @@ func (s *Server) Publish(id string, event *Event) {
 	}
 }
 
+func (s *Server) PublishToSubscriber(sub *Subscriber, event *Event) {
+	select {
+	case sub.connection <- s.process(event):
+	default:
+
+	}
+}
+
 // TryPublish is the same as Publish except that when the operation would cause
 // the call to be blocked, it simply drops the message and returns false.
 // Together with a small BufferSize, it can be useful when publishing the
